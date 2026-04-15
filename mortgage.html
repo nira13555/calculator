@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mortgage Calculator - Smart USA Calculators</title>
+    <meta name="description" content="Calculate your monthly mortgage payments with our easy-to-use USA mortgage calculator.">
+    <link rel="stylesheet" href="../style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <button id="theme-toggle" class="theme-toggle" title="Toggle Dark Mode">
+      <i data-lucide="moon"></i>
+    </button>
+
+    <div class="container animate-fade-in">
+      <div class="calc-page-container">
+        <a href="/" class="back-link">
+          <i data-lucide="arrow-left" style="width: 20px; height: 20px; margin-right: 8px;"></i>
+          Back to Home
+        </a>
+
+        <header style="text-align: left; margin-bottom: 2rem;">
+          <h1>Mortgage Calculator</h1>
+          <p class="subtitle">Estimate your monthly home loan payments</p>
+        </header>
+
+        <div class="calc-box">
+          <form id="mortgage-form">
+            <div class="form-group">
+              <label for="home-price">Home Price ($)</label>
+              <input type="number" id="home-price" value="300000" required>
+            </div>
+            <div class="form-group">
+              <label for="down-payment">Down Payment ($)</label>
+              <input type="number" id="down-payment" value="60000" required>
+            </div>
+            <div class="form-group">
+              <label for="interest-rate">Interest Rate (%)</label>
+              <input type="number" id="interest-rate" value="6.5" step="0.1" required>
+            </div>
+            <div class="form-group">
+              <label for="loan-term">Loan Term (Years)</label>
+              <select id="loan-term">
+                <option value="30">30 Years Fixed</option>
+                <option value="20">20 Years Fixed</option>
+                <option value="15">15 Years Fixed</option>
+                <option value="10">10 Years Fixed</option>
+              </select>
+            </div>
+            <button type="submit">Calculate Payment</button>
+          </form>
+
+          <div class="results">
+            <div class="result-item">
+              <span class="result-label">Monthly Payment</span>
+              <span id="monthly-payment" class="result-value">$0.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./script.js"></script>
+    <script>lucide.createIcons();</script>
+  </body>
+</html>

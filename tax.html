@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Federal Tax Calculator - Smart USA Calculators</title>
+    <meta name="description" content="Estimate your US Federal income tax for 2024.">
+    <link rel="stylesheet" href="./style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <button id="theme-toggle" class="theme-toggle" title="Toggle Dark Mode">
+      <i data-lucide="moon"></i>
+    </button>
+
+    <div class="container animate-fade-in">
+      <div class="calc-page-container">
+        <a href="/" class="back-link">
+          <i data-lucide="arrow-left" style="width: 20px; height: 20px; margin-right: 8px;"></i>
+          Back to Home
+        </a>
+
+        <header style="text-align: left; margin-bottom: 2rem;">
+          <h1>Federal Tax Calculator</h1>
+          <p class="subtitle">Estimate your 2024 Federal Income Tax (Single Filer)</p>
+        </header>
+
+        <div class="calc-box">
+          <form id="tax-form">
+            <div class="form-group">
+              <label for="income">Annual Gross Income ($)</label>
+              <input type="number" id="income" value="60000" required>
+            </div>
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+              *Uses 2024 Standard Deduction ($14,600) for Single filers.
+            </p>
+            <button type="submit">Calculate Tax</button>
+          </form>
+
+          <div class="results">
+            <div class="result-item">
+              <span class="result-label">Estimated Federal Tax</span>
+              <span id="federal-tax" class="result-value">$0.00</span>
+            </div>
+            <div class="result-item">
+              <span class="result-label">Take-Home Pay (After Fed Tax)</span>
+              <span id="take-home" class="result-value">$0.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./script.js"></script>
+    <script>lucide.createIcons();</script>
+  </body>
+</html>

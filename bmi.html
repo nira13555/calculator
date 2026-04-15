@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BMI Calculator - Smart USA Calculators</title>
+    <meta name="description" content="Calculate your Body Mass Index (BMI) using US units (lbs, feet, inches).">
+    <link rel="stylesheet" href="./style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <button id="theme-toggle" class="theme-toggle" title="Toggle Dark Mode">
+      <i data-lucide="moon"></i>
+    </button>
+
+    <div class="container animate-fade-in">
+      <div class="calc-page-container">
+        <a href="/" class="back-link">
+          <i data-lucide="arrow-left" style="width: 20px; height: 20px; margin-right: 8px;"></i>
+          Back to Home
+        </a>
+
+        <header style="text-align: left; margin-bottom: 2rem;">
+          <h1>BMI Calculator</h1>
+          <p class="subtitle">Body Mass Index (US Units)</p>
+        </header>
+
+        <div class="calc-box">
+          <form id="bmi-form">
+            <div class="form-group">
+              <label for="weight">Weight (lbs)</label>
+              <input type="number" id="weight" value="160" required>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+              <div class="form-group">
+                <label for="height-ft">Height (ft)</label>
+                <input type="number" id="height-ft" value="5" required>
+              </div>
+              <div class="form-group">
+                <label for="height-in">Height (in)</label>
+                <input type="number" id="height-in" value="10" required>
+              </div>
+            </div>
+            <button type="submit">Calculate BMI</button>
+          </form>
+
+          <div class="results">
+            <div class="result-item">
+              <span class="result-label">Your BMI</span>
+              <span id="bmi-result" class="result-value">0.0</span>
+            </div>
+            <div class="result-item">
+              <span class="result-label">Category</span>
+              <span id="bmi-category" class="result-value">-</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./script.js"></script>
+    <script>lucide.createIcons();</script>
+  </body>
+</html>

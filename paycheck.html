@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Paycheck Calculator - Smart USA Calculators</title>
+    <meta name="description" content="Estimate your take-home pay after taxes and deductions.">
+    <link rel="stylesheet" href="./style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <button id="theme-toggle" class="theme-toggle" title="Toggle Dark Mode">
+      <i data-lucide="moon"></i>
+    </button>
+
+    <div class="container animate-fade-in">
+      <div class="calc-page-container">
+        <a href="/" class="back-link">
+          <i data-lucide="arrow-left" style="width: 20px; height: 20px; margin-right: 8px;"></i>
+          Back to Home
+        </a>
+
+        <header style="text-align: left; margin-bottom: 2rem;">
+          <h1>Paycheck Calculator</h1>
+          <p class="subtitle">Estimate your net take-home pay</p>
+        </header>
+
+        <div class="calc-box">
+          <form id="paycheck-form">
+            <div class="form-group">
+              <label for="gross-pay">Gross Pay ($)</label>
+              <input type="number" id="gross-pay" value="2500" required>
+            </div>
+            <div class="form-group">
+              <label for="frequency">Pay Frequency</label>
+              <select id="frequency">
+                <option value="1">Per Pay Period</option>
+                <option value="12">Monthly</option>
+                <option value="26">Bi-Weekly</option>
+                <option value="52">Weekly</option>
+              </select>
+            </div>
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+              *Simplified estimate assuming ~20% total deductions.
+            </p>
+            <button type="submit">Calculate Net Pay</button>
+          </form>
+
+          <div class="results">
+            <div class="result-item">
+              <span class="result-label">Estimated Net Pay</span>
+              <span id="net-pay" class="result-value">$0.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./script.js"></script>
+    <script>lucide.createIcons();</script>
+  </body>
+</html>

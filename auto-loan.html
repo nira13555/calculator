@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Auto Loan Calculator - Smart USA Calculators</title>
+    <meta name="description" content="Calculate monthly car payments based on price, down payment, and interest rate.">
+    <link rel="stylesheet" href="./style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <button id="theme-toggle" class="theme-toggle" title="Toggle Dark Mode">
+      <i data-lucide="moon"></i>
+    </button>
+
+    <div class="container animate-fade-in">
+      <div class="calc-page-container">
+        <a href="/" class="back-link">
+          <i data-lucide="arrow-left" style="width: 20px; height: 20px; margin-right: 8px;"></i>
+          Back to Home
+        </a>
+
+        <header style="text-align: left; margin-bottom: 2rem;">
+          <h1>Auto Loan Calculator</h1>
+          <p class="subtitle">Estimate your monthly car payments</p>
+        </header>
+
+        <div class="calc-box">
+          <form id="auto-form">
+            <div class="form-group">
+              <label for="car-price">Car Price ($)</label>
+              <input type="number" id="car-price" value="25000" required>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+              <div class="form-group">
+                <label for="down-payment">Down Payment ($)</label>
+                <input type="number" id="down-payment" value="5000" required>
+              </div>
+              <div class="form-group">
+                <label for="trade-in">Trade-In Value ($)</label>
+                <input type="number" id="trade-in" value="0" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="interest-rate">Interest Rate (%)</label>
+              <input type="number" id="interest-rate" value="5.5" step="0.1" required>
+            </div>
+            <div class="form-group">
+              <label for="loan-term">Loan Term (Months)</label>
+              <select id="loan-term">
+                <option value="36">36 Months (3 Years)</option>
+                <option value="48">48 Months (4 Years)</option>
+                <option value="60" selected>60 Months (5 Years)</option>
+                <option value="72">72 Months (6 Years)</option>
+                <option value="84">84 Months (7 Years)</option>
+              </select>
+            </div>
+            <button type="submit">Calculate Payment</button>
+          </form>
+
+          <div class="results">
+            <div class="result-item">
+              <span class="result-label">Monthly Payment</span>
+              <span id="monthly-payment" class="result-value">$0.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./script.js"></script>
+    <script>lucide.createIcons();</script>
+  </body>
+</html>
